@@ -1,0 +1,3 @@
+model,heating MAE,heating RMSE,heating R²,cooling MAE,cooling RMSE,cooling R²
+Linear regression,2.072,2.774,0.921,2.25,3.153,0.888
+Neural network,0.377,0.536,0.997,0.457,0.663,0.995

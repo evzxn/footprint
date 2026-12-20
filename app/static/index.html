@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>footprint</title>
+<link rel="icon" type="image/png" href="./footprint.png">
+<meta name="description" content="Footprint: a neural network predicts a building's heating and cooling energy, and Adam searches for the best design within your limits. Runs entirely in the browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sheet">
+<header>
+  <div class="brand"><span class="mark"></span>Footprint</div>
+  <div class="crumbs"><span>Design Studio</span><span>Neural energy model</span></div>
+  <div id="status" class="status"><span class="dot"></span>Connecting</div>
+</header>
+
+<main>
+  <!-- LEFT: inputs -->
+  <section class="panel inputs">
+    <h2><span>01</span>Design</h2>
+
+    <div class="field">
+      <label>Height</label>
+      <div class="seg" id="height">
+        <button data-v="3.5" class="on">1 story <small>3.5 m</small></button>
+        <button data-v="7">2 stories <small>7 m</small></button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="compactness">Shape compactness <output id="o-compactness"></output></label>
+      <input type="range" id="compactness" min="0" max="5" step="1" value="2">
+      <div class="hint"><span>Elongated</span><span>Compact</span></div>
+    </div>
+
+    <div class="field">
+      <label for="glazing">Glazing area <output id="o-glazing"></output></label>
+      <input type="range" id="glazing" min="0" max="0.4" step="0.005" value="0.25">
+      <div class="hint"><span>0%</span><span>40% of floor</span></div>
+      <div class="warn" id="g-warn" hidden>Below 10%: outside the validated glazing range. Treat this estimate with caution.</div>
+    </div>
+
+    <div class="field two">
+      <div>
+        <label for="orientation">Orientation</label>
+        <select id="orientation"></select>
+      </div>
+      <div>
+        <label for="layout">Window layout</label>
+        <select id="layout"></select>
+      </div>
+    </div>
+
+    <h2><span>02</span>Constraints</h2>
+
+    <div class="field">
+      <label for="budget">Budget <output id="o-budget"></output></label>
+      <input type="range" id="budget" min="200" max="380" step="5" value="330">
+    </div>
+    <div class="field">
+      <label for="footprint">Site footprint limit <output id="o-footprint"></output></label>
+      <input type="range" id="footprint" min="100" max="240" step="1" value="230">
+    </div>
+    <div class="field">
+      <label for="daylight">Minimum glazing <output id="o-daylight"></output></label>
+      <input type="range" id="daylight" min="0" max="0.4" step="0.01" value="0.10">
+    </div>
+    <div class="field">
+      <label>Climate priority</label>
+      <div class="seg" id="climate">
+        <button data-h="1" data-c="1" class="on">Balanced</button>
+        <button data-h="2" data-c="1">Cold</button>
+        <button data-h="1" data-c="2">Hot</button>
+      </div>
+    </div>
+
+    <button id="optimize" class="go">Optimize design</button>
+    <div id="runinfo" class="runinfo">Adam searches 40 option combinations from 7 starting designs each.</div>
+  </section>
+
+  <!-- CENTER: building -->
+  <section class="stage">
+    <canvas id="view"></canvas>
+    <div class="stage-label">Axonometric · live</div>
+    <div class="stage-hint">Drag to rotate</div>
+    <div class="drivers-card">
+      <div class="dc-head">What’s driving the energy <small>kWh/m²·yr</small></div>
+      <div id="drivers"></div>
+      <div class="dc-foot"><span class="sw down"></span>lowers load <span class="sw up"></span>raises load</div>
+    </div>
+    <div class="titleblock">
+      <div class="tb-row tb-head"><span>Footprint</span><span>A-101</span></div>
+      <div class="tb-row" id="dims"></div>
+      <div class="tb-row tb-foot"><span>Drawn · E. Ciok</span><span>CPE 595 · Sheet 1 of 1</span></div>
+    </div>
+  </section>
+
+  <!-- RIGHT: outputs -->
+  <section class="panel outputs">
+    <h2><span>03</span>Predicted energy</h2>
+    <div class="big"><span id="total">--</span><small>kWh/m²·yr</small></div>
+    <div id="delta" class="delta"></div>
+    <div class="splitbar"><i id="split-heat"></i><i id="split-cool"></i></div>
+    <div class="split">
+      <div><span class="sw heat"></span>Heating<b id="heat">--</b></div>
+      <div><span class="sw cool"></span>Cooling<b id="cool">--</b></div>
+    </div>
+
+    <h2><span>04</span>Constraints</h2>
+    <div class="meter" id="m-cost"><div class="row"><span>Cost</span><b></b></div><div class="bar"><i></i><em></em></div></div>
+    <div class="meter" id="m-fp"><div class="row"><span>Footprint</span><b></b></div><div class="bar"><i></i><em></em></div></div>
+    <div class="meter" id="m-day"><div class="row"><span>Daylight</span><b></b></div><div class="bar"><i></i><em></em></div></div>
+
+    <div id="result" class="result hidden">
+      <h2><span>05</span>Optimizer</h2>
+      <canvas id="spark" height="96"></canvas>
+      <div class="spark-label"><span><i class="lg loss"></i>Loss <i class="lg energy"></i>Energy</span><span id="iters"></span></div>
+      <div class="alts-title">Next best options</div>
+      <ul id="alts"></ul>
+    </div>
+  </section>
+</main>
+<footer><span>Neural network trained on 768 simulated buildings · UCI Energy Efficiency</span><span>Costs use illustrative unit prices · Scale: NTS</span></footer>
+</div>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+{
+ "glazing": [
+  {
+   "experiment": "10% glazing never seen",
+   "NN heating": 2.772112475713094,
+   "NN cooling": 1.5544532966613767,
+   "linear heating": 2.7512013389982366,
+   "linear cooling": 2.451437528013152,
+   "n train": 528.0,
+   "n test": 240.0
+  },
+  {
+   "experiment": "25% glazing never seen",
+   "NN heating": 0.6419146420160929,
+   "NN cooling": 0.7242139406204221,
+   "linear heating": 1.9249377876975573,
+   "linear cooling": 2.1614494539316804,
+   "n train": 528.0,
+   "n test": 240.0
+  }
+ ],
+ "shapes": [
+  {
+   "NN heating": 4.792397739291191,
+   "NN cooling": 7.241160435676575,
+   "linear heating": 2.7418033642268407,
+   "linear cooling": 5.390111295235377,
+   "n train": 704,
+   "n test": 64,
+   "height": 3.5,
+   "compactness": 0.62,
+   "kind": "extrapolation (end of range)"
+  },
+  {
+   "NN heating": 3.411323471069336,
+   "NN cooling": 4.767376676797866,
+   "linear heating": 2.6187398206909984,
+   "linear cooling": 4.404828031957729,
+   "n train": 704,
+   "n test": 64,
+   "height": 3.5,
+   "compactness": 0.64,
+   "kind": "interpolation"
+  },
+  {
+   "NN heating": 3.496072582602501,
+   "NN cooling": 3.8729867351055143,
+   "linear heating": 1.6070956260711609,
+   "linear cooling": 1.0407413683157511,
+   "n train": 704,
+   "n test": 64,
+   "height": 3.5,
+   "compactness": 0.66,
+   "kind": "interpolation"
+  },
+  {
+   "NN heating": 0.21328662157058711,
+   "NN cooling": 0.3426662147045135,
+   "linear heating": 1.1515550149861,
+   "linear cooling": 0.8657779446360615,
+   "n train": 704,
+   "n test": 64,
+   "height": 3.5,
+   "compactness": 0.69,
+   "kind": "interpolation"
+  },
+  {
+   "NN heating": 0.3267622232437134,
+   "NN cooling": 0.3731089699268342,
+   "linear heating": 1.0767743520591821,
+   "linear cooling": 0.783382875019635,
+   "n train": 704,
+   "n test": 64,
+   "height": 3.5,
+   "compactness": 0.71,
+   "kind": "interpolation"
+  },
+  {
+   "NN heating": 2.2350668013095856,
+   "NN cooling": 2.1470517504215243,
+   "linear heating": 1.85375125923981,
+   "linear cooling": 1.0404941169027162,
+   "n train": 704,
+   "n test": 64,
+   "height": 3.5,
+   "compactness": 0.74,
+   "kind": "extrapolation (end of range)"
+  },
+  {
+   "NN heating": 17.553867254257202,
+   "NN cooling": 10.260588309764863,
+   "linear heating": 8.51919769864759,
+   "linear cooling": 10.051646678604097,
+   "n train": 704,
+   "n test": 64,
+   "height": 7.0,
+   "compactness": 0.76,
+   "kind": "extrapolation (end of range)"
+  },
+  {
+   "NN heating": 11.642846080064773,
+   "NN cooling": 11.29663572192192,
+   "linear heating": 9.278969076038164,
+   "linear cooling": 8.780059602555923,
+   "n train": 704,
+   "n test": 64,
+   "height": 7.0,
+   "compactness": 0.79,
+   "kind": "interpolation"
+  },
+  {
+   "NN heating": 10.452769800424576,
+   "NN cooling": 9.942550617456437,
+   "linear heating": 8.293324244579326,
+   "linear cooling": 7.890343111309961,
+   "n train": 704,
+   "n test": 64,
+   "height": 7.0,
+   "compactness": 0.82,
+   "kind": "interpolation"
+  },
+  {
+   "NN heating": 5.968417586684227,
+   "NN cooling": 6.315815942287445,
+   "linear heating": 1.1855414007039835,
+   "linear cooling": 2.5152123160386624,
+   "n train": 704,
+   "n test": 64,
+   "height": 7.0,
+   "compactness": 0.86,
+   "kind": "interpolation"
+  },
+  {
+   "NN heating": 3.3647936284542084,
+   "NN cooling": 4.393271912336349,
+   "linear heating": 2.3586103443069213,
+   "linear cooling": 2.6398970773322397,
+   "n train": 704,
+   "n test": 64,
+   "height": 7.0,
+   "compactness": 0.9,
+   "kind": "interpolation"
+  },
+  {
+   "NN heating": 2.4645602035522463,
+   "NN cooling": 3.021796365976334,
+   "linear heating": 1.4377702588445032,
+   "linear cooling": 1.7894851539597965,
+   "n train": 704,
+   "n test": 64,
+   "height": 7.0,
+   "compactness": 0.98,
+   "kind": "extrapolation (end of range)"
+  }
+ ],
+ "summary": [
+  {
+   "kind": "extrapolation (end of range)",
+   "NN heating": 6.761472999602556,
+   "NN cooling": 5.667649215459823,
+   "linear heating": 3.638130645239686,
+   "linear cooling": 4.567934311175496
+  },
+  {
+   "kind": "interpolation",
+   "NN heating": 4.85953399926424,
+   "NN cooling": 5.16305159881711,
+   "linear heating": 3.4463262349294794,
+   "linear cooling": 3.6150302908957452
+  }
+ ]
+}
